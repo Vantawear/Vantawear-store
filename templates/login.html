@@ -2,60 +2,122 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VANTAWEAR ADMIN</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090909;color:#fff;
- font-family:Arial,sans-serif;
- min-height:100vh;display:flex;
- align-items:center;justify-content:center;
- padding:20px
-}
-.card{
- width:100%;max-width:420px;
- padding:35px 25px;background:#151515;
- border:1px solid #444;border-radius:12px
-}
-.brand{letter-spacing:5px;font-size:14px}
-h1{font-size:42px;margin:30px 0}
-label{display:block;margin:20px 0 10px;color:#aaa}
-input{
- width:100%;padding:16px;background:#222;
- color:white;border:1px solid #555;
- border-radius:5px;font-size:16px
-}
-button{
- width:100%;padding:16px;margin-top:18px;
- background:white;color:black;border:0;
- font-weight:bold;cursor:pointer
-}
-a{display:block;margin-top:25px;color:#aaa;text-decoration:none}
-.error{color:#ff7777;margin-top:15px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VANTAWEAR — Admin</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      padding: 35px 25px;
+      background: #151515;
+      border: 1px solid #333;
+      border-radius: 12px;
+    }
+
+    .brand {
+      font-size: 14px;
+      letter-spacing: 5px;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin: 35px 0;
+      line-height: 1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      color: #aaa;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px;
+      background: #222;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 20px;
+      background: white;
+      color: black;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    a {
+      display: block;
+      margin-top: 25px;
+      color: #aaa;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .error {
+      color: #ff7777;
+      font-size: 14px;
+    }
+  </style>
 </head>
+
 <body>
-<div class="card">
-<div class="brand">VANTAWEAR®</div>
-<p>PRIVATE ACCESS</p>
-<h1>ADMIN<br>LOGIN.</h1>
+  <main class="card">
+    <div class="brand">VANTAWEAR®</div>
+    <p class="subtitle">PRIVATE ACCESS</p>
 
-{% with messages=get_flashed_messages() %}
-{% for m in messages %}
-<p class="error">{{m}}</p>
-{% endfor %}
-{% endwith %}
+    <h1>ADMIN<br>LOGIN.</h1>
 
-<form method="POST">
-<label for="password">Нууц үг</label>
-<input type="password" id="password" name="password"
-placeholder="Admin password" required>
-<button type="submit">НЭВТРЭХ ↗</button>
-</form>
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}
+        <p class="error">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
 
-<a href="/">← ДЭЛГҮҮР РҮҮ БУЦАХ</a>
-</div>
+    <form method="POST" action="{{ url_for('admin_login') }}">
+      <label for="password">Нууц үг</label>
+
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Admin password"
+        required
+      >
+
+      <button type="submit">НЭВТРЭХ ↗</button>
+    </form>
+
+    <a href="/">← ДЭЛГҮҮР РҮҮ БУЦАХ</a>
+  </main>
 </body>
 </html>
