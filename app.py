@@ -1,3 +1,4 @@
+
 import os
 import sqlite3
 import secrets
@@ -347,6 +348,53 @@ def add_product():
     else:
         flash("Барааны нэр, үнэ, размерыг зөв бөглөнө үү.")
 
+    return redirect(url_for("admin"))
+
+
+# БАРАА УСТГАХ
+@app.route("/admin/product/delete/<int:product_id>", methods=["POST"])
+@admin_required
+def delete_product(product_id):
+    with db() as con:
+        product = con.execute(
+            "SELECT * FROM products WHERE id=?",
+            (product_id,)
+        ).fetchone()
+
+        if not product:
+            flash("Устгах бараа олдсонгүй.")
+            return redirect(url_for("admin"))
+
+        image = product["image"] or ""
+
+        con.execute(
+            "DELETE FROM products WHERE id=?",
+            (product_id,)
+        )
+
+        # Ижил зураг өөр бараанд ашиглагдаж байвал файлыг устгахгүй
+        still_used = False
+
+        if image:
+            still_used = con.execute(
+                "SELECT id FROM products WHERE image=? LIMIT 1",
+                (image,)
+            ).fetchone() is not None
+
+    # Зөвхөн тухайн бараанд хамаарах зургийг устгана
+    if image and not still_used:
+        safe_name = Path(image).name
+
+        if (
+            safe_name == image
+            and Path(image).suffix.lower().lstrip(".") in ALLOWED
+        ):
+            image_path = UPLOADS / safe_name
+
+            if image_path.is_file():
+                image_path.unlink()
+
+    flash("Бараа амжилттай устгагдлаа. Өмнөх захиалгууд хэвээр үлдсэн.")
     return redirect(url_for("admin"))
 
 
