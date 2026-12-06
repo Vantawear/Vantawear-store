@@ -1,0 +1,72 @@
+VANT AWEAR / Y2K × STREETWEAR / PRE-ORDER OPEN
+VANTAWEAR®
+SHOPHOW TO ORDERADMIN
+BAG 0
+DROP 001 / MONGOLIA
+
+OWN YOUR
+UNIFORM.
+Everyday pieces. Different energy.
+Y2K × Streetwear сонголтууд.
+
+SHOP THE DROP ↘
+V/W
+NOT
+FOR
+EVERYONE.
+FIG. 001 — VANT AWEAR
+EST. 2026BUILT FOR YOUR OWN LANESCROLL ↓
+VANT AWEAR ✳ OWN YOUR STYLE ✳ Y2K × STREETWEAR ✳ VANT AWEAR ✳
+CURATED SELECTION
+
+THE DROP.
+01 — COLLECTION
+
+{% for p in products %}
+{% if p.image %}{{p.name}}{% else %}
+V/W{{p.category}}
+{% endif %}PRE-ORDER
+{{p.category}}
+
+{{p.name}}
+SIZE: {{p.sizes}}
+
+{{"{:,}".format(p.price)}}₮
+ADD TO BAG +
+{% else %}
+Одоогоор бараа нэмэгдээгүй байна.
+
+{% endfor %}
+SIMPLE PROCESS
+
+HOW TO ORDER.
+01
+CHOOSE
+Бараа болон размерээ сонго.
+
+02
+ADD TO BAG
+Сагсанд нэмээд захиалгаа шалга.
+
+03
+CONFIRM
+Instagram DM-ээр захиалгаа илгээнэ.
+
+Урьдчилсан захиалга. Хүргэлтийн хугацаа ойролцоогоор 7–14 хоног.
+
+VANTAWEAR®
+OWN YOUR LANE.
+
+@{{ig}}© 2026 VANT AWEAR
+YOUR BAG
+✕
+Нэр
+Таны нэр
+Утас
+Утасны дугаар
+TOTAL0₮
+ЗАХИАЛГА ИЛГЭЭХ ↗Instagram нээгдсэний дараа бэлдсэн мессежээ өөрөө илгээнэ.
+✕
+SELECT YOUR SIZE
+
+PRODUCT
