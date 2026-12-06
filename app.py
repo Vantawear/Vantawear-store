@@ -80,6 +80,11 @@ def order():
     customer = request.form.get("customer","").strip()
     phone = request.form.get("phone","").strip()
     address = request.form.get("address","").strip()
+    delivery_area = request.form.get("delivery_area", "").strip()
+
+if delivery_area != "Сайншанд, Дорноговь":
+    flash("Одоогоор зөвхөн Сайншанд суманд хүргэлттэй.")
+    return redirect(url_for("home"))
     if not all([customer, phone, address]):
         flash("Нэр, утас, хүргэлтийн хаягаа бүрэн оруулна уу.")
         return redirect(url_for("home"))
