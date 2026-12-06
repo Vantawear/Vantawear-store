@@ -1,160 +1,157 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VANTAWEAR® — Own Your Uniform</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            background: #f5f5f2;
-            color: #111;
-            font-family: Arial, sans-serif;
-        }
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 22px 6%;
-            border-bottom: 1px solid #ccc;
-            font-size: 12px;
-            letter-spacing: 1px;
-        }
-        header a { color: #111; text-decoration: none; margin-left: 16px; }
-        .logo { font-weight: 900; font-size: 21px; letter-spacing: -1px; }
-        .hero { padding: 85px 7% 65px; background: #111; color: white; }
-        .tag { font-size: 11px; letter-spacing: 3px; }
-        h1 {
-            font-size: clamp(65px, 13vw, 150px);
-            line-height: .82;
-            letter-spacing: -8px;
-            margin: 55px 0 25px;
-            font-weight: 900;
-        }
-        .hero p { color: #bbb; font-size: 15px; }
-        .hero a {
-            display: inline-block;
-            margin-top: 25px;
-            color: #111;
-            background: white;
-            padding: 16px 25px;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .section { padding: 65px 7%; }
-        .section h2 { font-size: 30px; letter-spacing: -1px; }
-        .product {
-            max-width: 430px;
-            border: 1px solid #ccc;
-            padding: 15px;
-            background: white;
-        }
-        .product-image {
-            height: 350px;
-            background: #e8e8e8;
-            display: grid;
-            place-items: center;
-            font-size: 75px;
-        }
-        .product h3 { font-size: 22px; }
-        .price { font-weight: bold; font-size: 19px; }
-        select, button {
-            width: 100%;
-            padding: 14px;
-            margin-top: 12px;
-            border: 1px solid #111;
-            background: white;
-            font-size: 14px;
-        }
-        button {
-            background: #111;
-            color: white;
-            cursor: pointer;
-            font-weight: bold;
-        }
-        footer {
-            background: #111;
-            color: white;
-            padding: 35px 7%;
-            font-size: 12px;
-            letter-spacing: 1px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VANTAWEAR® — Own Your Uniform</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#f5f5f5;color:#111;font-family:Arial,sans-serif}
+    header{background:#080808;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+    .logo{font-size:23px;font-weight:900;letter-spacing:2px}
+    nav a{color:white;text-decoration:none;margin-left:18px;font-size:12px}
+    .hero{background:#080808;color:white;padding:85px 7% 75px}
+    .eyebrow{font-size:11px;letter-spacing:3px;color:#aaa}
+    h1{font-size:clamp(48px,10vw,100px);line-height:.9;margin:25px 0;font-weight:900;letter-spacing:-5px}
+    .hero p{color:#bbb;margin:20px 0;font-size:14px}
+    .shop-btn{display:inline-block;background:white;color:black;padding:15px 25px;text-decoration:none;font-size:12px;font-weight:bold;margin-top:15px}
+    .section{padding:55px 6%}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+    h2{font-size:27px;font-weight:900}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .product{background:white;padding:12px}
+    .product img{width:100%;height:260px;object-fit:cover;background:#ddd}
+    .product h3{font-size:17px;margin:14px 0 7px}
+    .price{font-weight:bold;font-size:16px}
+    .description{font-size:12px;color:#777;margin:8px 0}
+    input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;background:white;margin:7px 0;font-size:14px}
+    button{background:#080808;color:white;border:0;padding:14px 20px;font-weight:bold;cursor:pointer;width:100%;margin-top:8px}
+    .order-box{background:white;padding:22px;max-width:600px;margin:20px auto}
+    .notice{background:#eee;padding:14px;font-size:12px;margin:15px 0}
+    footer{background:#080808;color:white;padding:35px 6%;font-size:12px}
+    @media(max-width:600px){nav a{margin-left:9px;font-size:10px}.hero{padding:65px 6%}h1{letter-spacing:-3px}}
+  </style>
 </head>
 <body>
 
 <header>
-    <div class="logo">VANTAWEAR®</div>
-    <nav>
-        <a href="#shop">SHOP</a>
-        <a href="#how">HOW TO ORDER</a>
-        <a href="{{ url_for('login') }}">ADMIN</a>
-    </nav>
-    <div>BAG <span id="bagCount">0</span></div>
+  <div class="logo">VANTAWEAR®</div>
+  <nav>
+    <a href="#shop">SHOP</a>
+    <a href="#order">HOW TO ORDER</a>
+  </nav>
 </header>
 
 <section class="hero">
-    <div class="tag">DROP 001 / MONGOLIA</div>
-    <h1>OWN YOUR<br>UNIFORM.</h1>
-    <p>Everyday pieces. Different energy.<br>Y2K × Streetwear сонголтууд.</p>
-    <a href="#shop">SHOP THE DROP ↘</a>
-    <p>V/W — NOT FOR EVERYONE.</p>
+  <div class="eyebrow">DROP 001 / MONGOLIA</div>
+  <h1>OWN YOUR<br>UNIFORM.</h1>
+  <p>Everyday pieces. Different energy.<br>Y2K × Streetwear collection.</p>
+  <a class="shop-btn" href="#shop">SHOP THE DROP ↘</a>
 </section>
 
 <section class="section" id="shop">
-    <p>DROP 001 — CURATED SELECTION</p>
-    <h2>THE COLLECTION.</h2>
+  <div class="section-title">
+    <h2>NEW DROP.</h2>
+    <span>001 / V-W</span>
+  </div>
 
-    {% for product in products %}
+  <div class="products">
+    {% for p in products %}
     <div class="product">
-        <div class="product-image">V/W</div>
-        <h3>{{ product.name }}</h3>
-        <p>{{ product.description }}</p>
-        <div class="price">{{ "{:,.0f}".format(product.price) }}₮</div>
-
-        <select id="size">
-            <option value="L">SIZE L</option>
-            <option value="XL">SIZE XL</option>
-        </select>
-
-        <button onclick="addToBag()">ADD TO BAG ↗</button>
+      {% if p.image %}
+      <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
+      {% else %}
+      <div style="height:260px;background:#e5e5e5;display:grid;place-items:center;color:#888">VANTAWEAR®</div>
+      {% endif %}
+      <h3>{{ p.name }}</h3>
+      <div class="price">{{ "{:,.0f}".format(p.price) }}₮</div>
+      <p class="description">{{ p.description }}</p>
+      <button onclick="selectProduct('{{ p.name|e }}')">ЗАХИАЛАХ ↗</button>
     </div>
+    {% else %}
+    <p>Одоогоор бараа нэмэгдээгүй байна.</p>
     {% endfor %}
+  </div>
 </section>
 
-<section class="section" id="how">
-    <h2>HOW TO ORDER.</h2>
-    <p>01 — Бүтээгдэхүүн болон размераа сонго.</p>
-    <p>02 — ADD TO BAG дар.</p>
-    <p>03 — Instagram DM-ээр захиалгаа баталгаажуул.</p>
-    <p>PRE-ORDER / DELIVERY: 7–14 DAYS</p>
-    <button onclick="checkout()">ORDER VIA INSTAGRAM ↗</button>
+<section class="section" id="order">
+  <div class="order-box">
+    <h2>PLACE YOUR ORDER.</h2>
+    <p style="font-size:12px;color:#777;margin:10px 0">Захиалгаа бөглөөд илгээнэ үү.</p>
+
+    <div class="notice">
+      PRE-ORDER: Захиалга баталгаажсанаас хойш ойролцоогоор 7–14 хоног.
+    </div>
+
+    <form method="POST" action="{{ url_for('order') }}" onsubmit="return prepareOrder()">
+      <label>Бараа</label>
+      <select id="productSelect" required>
+        <option value="">Бараа сонгох</option>
+        {% for p in products %}
+        <option value="{{ p.name }}">{{ p.name }} — {{ "{:,.0f}".format(p.price) }}₮</option>
+        {% endfor %}
+      </select>
+
+      <label>Размер</label>
+      <select id="sizeSelect" required>
+        <option value="">Размер сонгох</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+      </select>
+
+      <label>Тоо ширхэг</label>
+      <input id="quantity" type="number" min="1" max="10" value="1" required>
+
+      <label>Таны нэр</label>
+      <input id="customer" name="customer" placeholder="Нэр" required>
+
+      <label>Утасны дугаар</label>
+      <input id="phone" name="phone" type="tel" placeholder="Утасны дугаар" required>
+
+      <label>Хүргэлтийн хаяг</label>
+      <textarea id="address" name="address" placeholder="Аймаг, хот, дүүрэг, дэлгэрэнгүй хаяг" required></textarea>
+
+      <input type="hidden" name="cart_json" id="cartJson">
+
+      <button type="submit">ЗАХИАЛГА ИЛГЭЭХ ↗</button>
+    </form>
+    <p style="font-size:11px;color:#888;margin-top:12px">Захиалгын мэдээллийг шалгаж байж баталгаажуулна.</p>
+  </div>
 </section>
 
 <footer>
-    VANTAWEAR® — EST. 2026<br><br>
-    OWN YOUR STYLE. Y2K × STREETWEAR.
+  <h2>VANTAWEAR®</h2>
+  <p style="margin-top:12px;color:#aaa">NOT FOR EVERYONE.</p>
+  <p style="margin-top:20px">© 2026 VANTAWEAR. ALL RIGHTS RESERVED.</p>
 </footer>
 
 <script>
-let bag = 0;
-
-function addToBag() {
-    bag++;
-    document.getElementById("bagCount").textContent = bag;
-    alert("Сагсанд нэмэгдлээ!");
+function selectProduct(name){
+  const select=document.getElementById('productSelect');
+  select.value=name;
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
 }
 
-function checkout() {
-    const size = document.getElementById("size").value;
-    const message = encodeURIComponent(
-        "Сайн байна уу! Vanguard Jacket захиалах гэсэн юм. Размер: " +
-        size + ". Тоо ширхэг: " + bag
-    );
-    window.open("https://www.instagram.com/direct/new/?text=" + message, "_blank");
+function prepareOrder(){
+  const product=document.getElementById('productSelect').value;
+  const size=document.getElementById('sizeSelect').value;
+  const quantity=parseInt(document.getElementById('quantity').value,10);
+
+  if(!product || !size || !quantity || quantity<1){
+    alert('Бүх мэдээллийг зөв бөглөнө үү.');
+    return false;
+  }
+
+  document.getElementById('cartJson').value=JSON.stringify([{
+    name:product,
+    size:size,
+    quantity:quantity
+  }]);
+
+  return true;
 }
 </script>
 
