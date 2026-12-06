@@ -1,0 +1,40 @@
+VANTAWEAR®
+LOG OUT
+CONTROL PANEL
+
+MANAGE
+PRODUCTS.
+{% with messages=get_flashed_messages() %}{% for m in messages %}
+{{m}}
+
+{% endfor %}{% endwith %}
++ ADD NEW PRODUCT
+Барааны нэр *
+Жишээ: Vanguard Jacket
+Ангилал
+JACKET / HOODIE
+Үнэ (₮) *
+70000
+Размерууд *
+S, M, L, XL
+Зургийн URL
+https://...
+Тайлбар
+Барааны тайлбар
+
+БАРАА НЭМЭХ +
+PRODUCTS
+{{products|length}} ITEMS
+{% for p in products %}
+{% if p.image %}{% else %}
+V/W
+{% endif %}
+{{p.name}}
+{{p.category}} · {{p.sizes}} · {{'{:,}'.format(p.price)}}₮
+
+DELETE
+{% else %}
+Бараа алга.
+
+{% endfor %}
+Админ нууц үгээ Render-ийн Environment Variables хэсэгт ADMIN_PASSWORD нэрээр тохируул. Нууц үгээ хэнд ч бүү өг.
