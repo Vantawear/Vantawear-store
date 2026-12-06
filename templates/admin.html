@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VANTAWEAR ADMIN</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:18px;background:#f2f2f2;color:#111;font-family:Arial,sans-serif}
@@ -21,9 +22,13 @@ td,th{padding:11px 8px;text-align:left;border-bottom:1px solid #ddd;font-size:13
 .table-wrap{overflow-x:auto}
 small{color:#777}
 .flash{background:#eee;padding:12px;margin-bottom:12px;font-size:13px}
+.delete-btn{background:#c62828;padding:10px 13px;white-space:nowrap}
+.delete-btn:hover{background:#991b1b}
 </style>
 </head>
+
 <body>
+
 <header>
 <a href="{{ url_for('logout') }}">LOG OUT ↗</a>
 <h1>VANTAWEAR®</h1>
@@ -40,7 +45,9 @@ small{color:#777}
 
 <section>
 <h2>ADD NEW PRODUCT / БАРАА НЭМЭХ</h2>
+
 <form method="POST" action="{{ url_for('add_product') }}" enctype="multipart/form-data">
+
 <label>Барааны нэр</label>
 <input name="name" placeholder="Vanguard Jacket" required>
 
@@ -62,31 +69,61 @@ small{color:#777}
 
 <section>
 <h2>PRODUCTS / БАРААНУУД</h2>
+
 <div class="table-wrap">
 <table>
-<tr><th>Нэр</th><th>Үнэ</th><th>Размер</th><th>Тайлбар</th></tr>
+<tr>
+<th>Нэр</th>
+<th>Үнэ</th>
+<th>Размер</th>
+<th>Тайлбар</th>
+<th>Үйлдэл</th>
+</tr>
+
 {% for p in products %}
 <tr>
 <td>{{ p.name }}</td>
 <td>{{ "{:,.0f}".format(p.price) }}₮</td>
 <td>{{ p.sizes }}</td>
 <td>{{ p.description }}</td>
+<td>
+<form method="POST"
+action="{{ url_for('delete_product', product_id=p.id) }}"
+onsubmit="return confirm('Энэ барааг устгахдаа итгэлтэй байна уу?');">
+
+<button type="submit" class="delete-btn">
+УСТГАХ 🗑
+</button>
+
+</form>
+</td>
 </tr>
+
 {% else %}
-<tr><td colspan="4">Бараа алга.</td></tr>
+<tr>
+<td colspan="5">Бараа алга.</td>
+</tr>
 {% endfor %}
+
 </table>
 </div>
 </section>
 
 <section>
 <h2>ORDERS / ЗАХИАЛГУУД</h2>
+
 <div class="table-wrap">
 <table>
 <tr>
-<th>Код</th><th>Хэрэглэгч</th><th>Утас</th>
-<th>Бараа</th><th>Нийт</th><th>Хаяг</th><th>Төлөв</th>
+<th>Код</th>
+<th>Хэрэглэгч</th>
+<th>Утас</th>
+<th>Бараа</th>
+<th>Нийт</th>
+<th>Хаяг</th>
+<th>Төлөв</th>
 </tr>
+
 {% for o in orders %}
 <tr>
 <td>{{ o.code }}</td>
@@ -96,26 +133,38 @@ small{color:#777}
 <td>{{ "{:,.0f}".format(o.total) }}₮</td>
 <td>{{ o.address }}</td>
 <td>
+
 <form method="POST" action="{{ url_for('update_status', order_id=o.id) }}">
+
 <select name="status">
 {% for s in statuses %}
-<option value="{{ s }}" {% if o.status == s %}selected{% endif %}>{{ s }}</option>
+<option value="{{ s }}" {% if o.status == s %}selected{% endif %}>
+{{ s }}
+</option>
 {% endfor %}
 </select>
+
 <button type="submit">ХАДГАЛАХ</button>
 </form>
+
 </td>
 </tr>
+
 {% else %}
-<tr><td colspan="7">Одоогоор захиалга ирээгүй байна.</td></tr>
+<tr>
+<td colspan="7">Одоогоор захиалга ирээгүй байна.</td>
+</tr>
 {% endfor %}
+
 </table>
 </div>
 </section>
 
 <section>
 <h2>STORE SETTINGS / ДАНСНЫ МЭДЭЭЛЭЛ</h2>
+
 <form method="POST" action="{{ url_for('save_settings') }}">
+
 <label>Банк</label>
 <input name="bank_name" value="{{ bank_name }}" required>
 
@@ -133,21 +182,13 @@ small{color:#777}
 </section>
 
 </main>
+
+<a href="https://www.instagram.com/vantawear.mn/"
+target="_blank"
+rel="noopener noreferrer"
+style="position:fixed;bottom:20px;right:20px;background:#111;color:white;padding:14px 20px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:9999;">
+INSTAGRAM ↗
+</a>
+
 </body>
 </html>
-<a href="https://www.instagram.com/vantawear.mn/"
-   target="_blank"
-   rel="noopener noreferrer"
-   style="
-   position:fixed;
-   bottom:20px;
-   right:20px;
-   background:#111;
-   color:white;
-   padding:14px 20px;
-   border-radius:30px;
-   text-decoration:none;
-   font-weight:bold;
-   z-index:9999;">
-   INSTAGRAM ↗
-</a>
