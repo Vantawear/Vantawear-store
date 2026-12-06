@@ -1,0 +1,9 @@
+<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vantawear — Захиалга</title><style>body{background:#111;color:white;font:16px Arial;padding:20px}.box{max-width:620px;margin:25px auto;background:#222;padding:22px;border-radius:14px}button,a{display:block;width:100%;padding:13px;margin:10px 0;border:0;border-radius:8px;background:#c91f2b;color:white;text-align:center;text-decoration:none;font-weight:bold;box-sizing:border-box}.secondary{background:#444}textarea{width:100%;min-height:180px;background:#111;color:white;border:1px solid #555;border-radius:8px;padding:10px;box-sizing:border-box}</style></head><body><div class="box">
+<h1>Захиалга бүртгэгдлээ</h1><p>Захиалгын код: <b>{{code}}</b></p><p>Нийт төлбөр: <b>{{"{:,}".format(total)}}₮</b></p>
+<h3>Банкны шилжүүлэг</h3><p>{{bank_name}}</p><p>{{account_name}}</p><p>{{account_number}}</p>
+<p>Шилжүүлгийн дараа Instagram-аар захиалгын мэдээллээ илгээнэ үү. Төлбөрийг дэлгүүрийн эзэн дансаар шалгаж гараар баталгаажуулна.</p>
+<h3>Instagram руу илгээх захиалгын текст</h3><textarea id="msg" readonly>{{message}}</textarea>
+<button onclick="copyMsg()">Текст хуулах</button>
+{% if ig_user %}<a href="https://ig.me/m/{{ig_user}}" target="_blank" rel="noopener">Instagram DM нээх</a>{% else %}<p>Instagram хэрэглэгчийн нэрийг админ хэсгийн тохиргоонд оруулна уу.</p>{% endif %}
+<a class="secondary" href="/">Дэлгүүр рүү буцах</a>
+</div><script>function copyMsg(){const t=document.getElementById('msg');t.select();t.setSelectionRange(0,99999);if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t.value).then(()=>alert('Захиалгын текст хуулагдлаа.'));}else{document.execCommand('copy');alert('Захиалгын текст хуулагдлаа.');}}</script></body></html>

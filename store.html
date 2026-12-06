@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vantawear — Streetwear</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#fff;font:15px Arial,sans-serif}header{padding:22px max(20px,calc((100% - 1050px)/2));background:#171717;border-bottom:2px solid #d21f2b;display:flex;justify-content:space-between;align-items:center;gap:15px}h1{margin:0;letter-spacing:4px}small,.muted{color:#aaa}main{max-width:1050px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card,.panel{background:#1c1c1c;padding:16px;border-radius:12px;margin:16px 0}.card img{width:100%;height:260px;object-fit:contain;background:#151515;border-radius:8px}.price{color:#ff5963;font-size:20px;font-weight:bold}input,select,button{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #555;background:#111;color:white}button{background:#c91f2b;border:0;font-weight:bold;cursor:pointer}.secondary{background:#333}.add{margin-top:10px}.cartrow{display:grid;grid-template-columns:1fr auto;gap:10px;border-bottom:1px solid #444;padding:9px 0}.cartrow button{width:auto;padding:7px 12px}.flash{color:#ff8b91}.cartbox{border:1px solid #444}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:600px){header{padding:18px}main{padding:15px}.fields{grid-template-columns:1fr}}
+</style></head><body>
+<header><div><h1>VANT AWEAR</h1><small>STREETWEAR • MONGOLIA</small></div><a href="/admin/login" style="color:#aaa">Admin</a></header>
+<main>
+{% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<p class="flash">{{m}}</p>{% endfor %}{% endif %}{% endwith %}
+<div class="top"><div><h2>Шинэ загварууд</h2><small>Өөрт таалагдсан загвараа сагсанд нэмээрэй.</small></div><b>Сагс: <span id="cart-count">0</span></b></div>
+<div class="grid">
+{% for p in products %}<section class="card">
+{% if p.image %}<img src="{{url_for('static',filename='uploads/'+p.image)}}" alt="{{p.name}}">{% else %}<div style="height:260px;background:#151515;display:grid;place-items:center;color:#666">VANT AWEAR</div>{% endif %}
+<h2>{{p.name}}</h2><p class="price">{{"{:,}".format(p.price)}}₮</p><p class="muted">{{p.description}}</p>
+<label>Размер</label><select id="size-{{p.id}}">{% for s in p.sizes.split(',') %}<option value="{{s.strip()}}">{{s.strip()}}</option>{% endfor %}</select>
+<label>Тоо ширхэг</label><input id="qty-{{p.id}}" type="number" value="1" min="1" max="10">
+<button class="add" onclick="addToCart({{p.id}},{{p.name|tojson}},{{p.price}},'size-{{p.id}}','qty-{{p.id}}')">Сагсанд нэмэх</button>
+</section>{% else %}<p>Одоогоор бараа алга.</p>{% endfor %}
+</div>
+<section class="panel cartbox"><h2>Таны сагс</h2><div id="cart-items" class="muted">Сагс хоосон байна.</div><h3>Нийт: <span id="cart-total">0₮</span></h3>
+<form action="/order" method="post" onsubmit="return prepareOrder()">
+<input type="hidden" name="cart_json" id="cart-json">
+<h3>Хүргэлтийн мэдээлэл</h3><div class="fields"><input name="customer" placeholder="Таны нэр" required><input name="phone" placeholder="Утасны дугаар" required></div><input name="address" placeholder="Хүргэлтийн хаяг" required>
+<button type="submit">Захиалга баталгаажуулах</button>
+</form><small>Захиалга бүртгэгдсэний дараа банкны мэдээлэл болон Instagram руу илгээх захиалгын текст гарна.</small></section>
+</main>
+<script>
+let cart=[];
+const money=n=>n.toLocaleString('en-US')+'₮';
+function addToCart(id,name,price,sizeId,qtyId){
+ const size=document.getElementById(sizeId).value, qty=parseInt(document.getElementById(qtyId).value,10);
+ if(!Number.isInteger(qty)||qty<1||qty>10){alert('Тоо ширхэг 1–10 байна.');return;}
+ const old=cart.find(x=>x.id===id&&x.size===size);
+ if(old){if(old.qty+qty>10){alert('Нэг размерын тоо 10-аас хэтэрч болохгүй.');return;}old.qty+=qty;}
+ else cart.push({id,name,price,size,qty});
+ renderCart();
+}
+function removeItem(i){cart.splice(i,1);renderCart();}
+function renderCart(){
+ const el=document.getElementById('cart-items');
+ document.getElementById('cart-count').textContent=cart.reduce((a,x)=>a+x.qty,0);
+ document.getElementById('cart-total').textContent=money(cart.reduce((a,x)=>a+x.price*x.qty,0));
+ if(!cart.length){el.textContent='Сагс хоосон байна.';return;}
+ el.innerHTML=cart.map((x,i)=>`<div class="cartrow"><span>${escapeHtml(x.name)} / ${escapeHtml(x.size)} × ${x.qty} — ${money(x.price*x.qty)}</span><button type="button" class="secondary" onclick="removeItem(${i})">Устгах</button></div>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function prepareOrder(){
+ if(!cart.length){alert('Эхлээд сагсандаа бараа нэмнэ үү.');return false;}
+ document.getElementById('cart-json').value=JSON.stringify(cart.map(({id,size,qty})=>({id,size,qty})));
+ return true;
+}
+renderCart();
+</script></body></html>
