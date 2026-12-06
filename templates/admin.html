@@ -1,40 +1,137 @@
-VANTAWEAR®
-LOG OUT
-CONTROL PANEL
 
-MANAGE
-PRODUCTS.
-{% with messages=get_flashed_messages() %}{% for m in messages %}
-{{m}}
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANTAWEAR ADMIN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#f2f2f2;color:#111;font-family:Arial,sans-serif}
+header{background:#080808;color:white;padding:22px;margin-bottom:20px}
+header h1{margin:0;letter-spacing:3px}
+header a{color:white;float:right;font-size:12px}
+main{max-width:1000px;margin:auto}
+section{background:white;padding:20px;margin-bottom:18px}
+h2{font-size:19px;margin:0 0 18px}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #ddd}
+button{background:#080808;color:white;padding:13px 18px;border:0;font-weight:bold;cursor:pointer}
+table{width:100%;border-collapse:collapse;min-width:650px}
+td,th{padding:11px 8px;text-align:left;border-bottom:1px solid #ddd;font-size:13px}
+.table-wrap{overflow-x:auto}
+small{color:#777}
+.flash{background:#eee;padding:12px;margin-bottom:12px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<a href="{{ url_for('logout') }}">LOG OUT ↗</a>
+<h1>VANTAWEAR®</h1>
+<p>ADMIN CONTROL PANEL</p>
+</header>
 
-{% endfor %}{% endwith %}
-+ ADD NEW PRODUCT
-Барааны нэр *
-Жишээ: Vanguard Jacket
-Ангилал
-JACKET / HOODIE
-Үнэ (₮) *
-70000
-Размерууд *
-S, M, L, XL
-Зургийн URL
-https://...
-Тайлбар
-Барааны тайлбар
+<main>
 
-БАРАА НЭМЭХ +
-PRODUCTS
-{{products|length}} ITEMS
-{% for p in products %}
-{% if p.image %}{% else %}
-V/W
-{% endif %}
-{{p.name}}
-{{p.category}} · {{p.sizes}} · {{'{:,}'.format(p.price)}}₮
-
-DELETE
-{% else %}
-Бараа алга.
-
+{% with messages = get_flashed_messages() %}
+{% for message in messages %}
+<div class="flash">{{ message }}</div>
 {% endfor %}
-Админ нууц үгээ Render-ийн Environment Variables хэсэгт ADMIN_PASSWORD нэрээр тохируул. Нууц үгээ хэнд ч бүү өг.
+{% endwith %}
+
+<section>
+<h2>ADD NEW PRODUCT / БАРАА НЭМЭХ</h2>
+<form method="POST" action="{{ url_for('add_product') }}" enctype="multipart/form-data">
+<label>Барааны нэр</label>
+<input name="name" placeholder="Vanguard Jacket" required>
+
+<label>Үнэ (₮)</label>
+<input name="price" type="number" min="1" placeholder="70000" required>
+
+<label>Размерууд</label>
+<input name="sizes" placeholder="L, XL" required>
+
+<label>Тайлбар</label>
+<textarea name="description" placeholder="Барааны тайлбар"></textarea>
+
+<label>Барааны зураг</label>
+<input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
+
+<button type="submit">ADD PRODUCT +</button>
+</form>
+</section>
+
+<section>
+<h2>PRODUCTS / БАРААНУУД</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Нэр</th><th>Үнэ</th><th>Размер</th><th>Тайлбар</th></tr>
+{% for p in products %}
+<tr>
+<td>{{ p.name }}</td>
+<td>{{ "{:,.0f}".format(p.price) }}₮</td>
+<td>{{ p.sizes }}</td>
+<td>{{ p.description }}</td>
+</tr>
+{% else %}
+<tr><td colspan="4">Бараа алга.</td></tr>
+{% endfor %}
+</table>
+</div>
+</section>
+
+<section>
+<h2>ORDERS / ЗАХИАЛГУУД</h2>
+<div class="table-wrap">
+<table>
+<tr>
+<th>Код</th><th>Хэрэглэгч</th><th>Утас</th>
+<th>Бараа</th><th>Нийт</th><th>Хаяг</th><th>Төлөв</th>
+</tr>
+{% for o in orders %}
+<tr>
+<td>{{ o.code }}</td>
+<td>{{ o.customer }}</td>
+<td>{{ o.phone }}</td>
+<td>{{ o.product }}</td>
+<td>{{ "{:,.0f}".format(o.total) }}₮</td>
+<td>{{ o.address }}</td>
+<td>
+<form method="POST" action="{{ url_for('update_status', order_id=o.id) }}">
+<select name="status">
+{% for s in statuses %}
+<option value="{{ s }}" {% if o.status == s %}selected{% endif %}>{{ s }}</option>
+{% endfor %}
+</select>
+<button type="submit">ХАДГАЛАХ</button>
+</form>
+</td>
+</tr>
+{% else %}
+<tr><td colspan="7">Одоогоор захиалга ирээгүй байна.</td></tr>
+{% endfor %}
+</table>
+</div>
+</section>
+
+<section>
+<h2>STORE SETTINGS / ДАНСНЫ МЭДЭЭЛЭЛ</h2>
+<form method="POST" action="{{ url_for('save_settings') }}">
+<label>Банк</label>
+<input name="bank_name" value="{{ bank_name }}" required>
+
+<label>Данс эзэмшигч</label>
+<input name="account_name" value="{{ account_name }}" required>
+
+<label>Дансны дугаар</label>
+<input name="account_number" value="{{ account_number }}" required>
+
+<label>Instagram username</label>
+<input name="instagram_username" value="{{ instagram_username }}">
+
+<button type="submit">SAVE SETTINGS</button>
+</form>
+</section>
+
+</main>
+</body>
+</html>
