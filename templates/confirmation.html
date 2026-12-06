@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vantawear | Захиалга</title>
+    <style>
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 35px 15px;
+        }
+        .card {
+            max-width: 420px;
+            margin: 30px auto;
+            padding: 28px;
+            border: 1px solid #444;
+            border-radius: 12px;
+            background: #151515;
+        }
+        h1 { letter-spacing: 5px; }
+        p { color: #ccc; line-height: 1.7; }
+        .code { font-size: 26px; font-weight: bold; }
+        button, a {
+            display: inline-block;
+            background: white;
+            color: black;
+            padding: 13px 22px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        textarea {
+            width: 95%;
+            min-height: 100px;
+            background: #222;
+            color: white;
+            border: 1px solid #555;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>VANTAWEAR</h1>
+        <h2>Захиалга амжилттай!</h2>
+        <p>Таны захиалгыг хүлээн авлаа.</p>
+
+        <p>Захиалгын дугаар:</p>
+        <div class="code">{{ code }}</div>
+
+        <p>Нийт төлбөр:</p>
+        <h2>{{ "{:,.0f}".format(total) }}₮</h2>
+
+        <hr>
+        <h3>Төлбөрийн мэдээлэл</h3>
+        <p>{{ bank_name }}</p>
+        <p>{{ account_name }}</p>
+        <p>{{ account_number }}</p>
+
+        <p>Instagram руу захиалгын мэдээллээ илгээнэ үү.</p>
+        <textarea id="message" readonly>{{ message }}</textarea>
+        <br>
+        <button onclick="navigator.clipboard.writeText(document.getElementById('message').value).then(()=>alert('Хууллаа!'))">
+            Мессеж хуулах
+        </button>
+        {% if ig_user %}
+        <br>
+        <a href="https://www.instagram.com/{{ ig_user }}/" target="_blank">
+            Instagram нээх
+        </a>
+        {% endif %}
+    </div>
+</body>
+</html>
