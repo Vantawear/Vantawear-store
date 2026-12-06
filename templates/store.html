@@ -28,6 +28,7 @@
     button{background:#080808;color:white;border:0;padding:14px 20px;font-weight:bold;cursor:pointer;width:100%;margin-top:8px}
     .order-box{background:white;padding:22px;max-width:600px;margin:20px auto}
     .notice{background:#eee;padding:14px;font-size:12px;margin:15px 0}
+    .delivery{background:#edf8ef;padding:14px;margin:12px 0;color:#176b2c;font-weight:bold;font-size:14px}
     footer{background:#080808;color:white;padding:35px 6%;font-size:12px}
     @media(max-width:600px){nav a{margin-left:9px;font-size:10px}.hero{padding:65px 6%}h1{letter-spacing:-3px}}
   </style>
@@ -66,7 +67,7 @@
       <h3>{{ p.name }}</h3>
       <div class="price">{{ "{:,.0f}".format(p.price) }}₮</div>
       <p class="description">{{ p.description }}</p>
-      <button onclick="selectProduct('{{ p.name|e }}')">ЗАХИАЛАХ ↗</button>
+      <button type="button" onclick="selectProduct('{{ p.id }}')">ЗАХИАЛАХ ↗</button>
     </div>
     {% else %}
     <p>Одоогоор бараа нэмэгдээгүй байна.</p>
@@ -88,18 +89,15 @@
       <select id="productSelect" required>
         <option value="">Бараа сонгох</option>
         {% for p in products %}
-        <option value="{{ p.name }}">{{ p.name }} — {{ "{:,.0f}".format(p.price) }}₮</option>
+        <option value="{{ p.id }}" data-sizes="{{ p.sizes }}">
+          {{ p.name }} — {{ "{:,.0f}".format(p.price) }}₮
+        </option>
         {% endfor %}
       </select>
 
       <label>Размер</label>
       <select id="sizeSelect" required>
-        <option value="">Размер сонгох</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
+        <option value="">Эхлээд бараа сонгоно уу</option>
       </select>
 
       <label>Тоо ширхэг</label>
@@ -111,14 +109,24 @@
       <label>Утасны дугаар</label>
       <input id="phone" name="phone" type="tel" placeholder="Утасны дугаар" required>
 
+      <div class="delivery">
+        ХҮРГЭЛТИЙН БҮС: Сайншанд, Дорноговь<br>
+        ХҮРГЭЛТИЙН ТӨЛБӨР: 0₮ — ҮНЭГҮЙ
+      </div>
+
+      <input type="hidden" name="delivery_area" value="Сайншанд, Дорноговь">
+
       <label>Хүргэлтийн хаяг</label>
-      <textarea id="address" name="address" placeholder="Аймаг, хот, дүүрэг, дэлгэрэнгүй хаяг" required></textarea>
+      <textarea id="address" name="address" placeholder="Сайншанд сумын дэлгэрэнгүй хаяг" required></textarea>
 
       <input type="hidden" name="cart_json" id="cartJson">
 
       <button type="submit">ЗАХИАЛГА ИЛГЭЭХ ↗</button>
     </form>
-    <p style="font-size:11px;color:#888;margin-top:12px">Захиалгын мэдээллийг шалгаж байж баталгаажуулна.</p>
+
+    <p style="font-size:11px;color:#888;margin-top:12px">
+      Зөвхөн Сайншанд суманд хүргэлттэй. Захиалгын мэдээллийг шалгаж байж баталгаажуулна.
+    </p>
   </div>
 </section>
 
@@ -128,27 +136,54 @@
   <p style="margin-top:20px">© 2026 VANTAWEAR. ALL RIGHTS RESERVED.</p>
 </footer>
 
+<a href="https://www.instagram.com/vantawear.mn/"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="position:fixed;bottom:20px;right:20px;background:#111;color:white;padding:14px 20px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:9999;">
+   INSTAGRAM ↗
+</a>
+
 <script>
-function selectProduct(name){
-  const select=document.getElementById('productSelect');
-  select.value=name;
+const productSelect = document.getElementById('productSelect');
+const sizeSelect = document.getElementById('sizeSelect');
+
+function updateSizes(){
+  const selected = productSelect.options[productSelect.selectedIndex];
+  const sizes = selected.dataset.sizes || '';
+
+  sizeSelect.innerHTML = '<option value="">Размер сонгох</option>';
+
+  sizes.split(',').map(s => s.trim()).filter(Boolean).forEach(size => {
+    const option = document.createElement('option');
+    option.value = size;
+    option.textContent = size;
+    sizeSelect.appendChild(option);
+  });
+}
+
+productSelect.addEventListener('change', updateSizes);
+
+function selectProduct(id){
+  productSelect.value = String(id);
+  updateSizes();
   document.getElementById('order').scrollIntoView({behavior:'smooth'});
 }
 
 function prepareOrder(){
-  const product=document.getElementById('productSelect').value;
-  const size=document.getElementById('sizeSelect').value;
-  const quantity=parseInt(document.getElementById('quantity').value,10);
+  const product = productSelect.value;
+  const size = sizeSelect.value;
+  const quantity = parseInt(document.getElementById('quantity').value,10);
+  const address = document.getElementById('address').value.trim();
 
-  if(!product || !size || !quantity || quantity<1){
+  if(!product || !size || !quantity || quantity < 1 || quantity > 10 || !address){
     alert('Бүх мэдээллийг зөв бөглөнө үү.');
     return false;
   }
 
-  document.getElementById('cartJson').value=JSON.stringify([{
-    name:product,
-    size:size,
-    quantity:quantity
+  document.getElementById('cartJson').value = JSON.stringify([{
+    id: Number(product),
+    size: size,
+    qty: quantity
   }]);
 
   return true;
@@ -157,19 +192,3 @@ function prepareOrder(){
 
 </body>
 </html>
-<a href="https://www.instagram.com/vantawear.mn/"
-   target="_blank"
-   rel="noopener noreferrer"
-   style="
-   position:fixed;
-   bottom:20px;
-   right:20px;
-   background:#111;
-   color:white;
-   padding:14px 20px;
-   border-radius:30px;
-   text-decoration:none;
-   font-weight:bold;
-   z-index:9999;">
-   INSTAGRAM ↗
-</a>
