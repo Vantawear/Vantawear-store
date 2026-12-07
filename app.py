@@ -392,3 +392,20 @@ def delete_product(product_id):
 
     flash("Бараа устгагдлаа.")
     return redirect(url_for("admin"))
+@app.route("/admin/order/status/<int:order_id>", methods=["POST"])
+@admin_required
+def update_status(order_id):
+    status = request.form.get("status", "").strip()
+
+    if status not in ORDER_STATUSES:
+        flash("Захиалгын төлөв буруу байна.")
+        return redirect(url_for("admin"))
+
+    with db() as con:
+        con.execute(
+            "UPDATE orders SET status = %s WHERE id = %s",
+            (status, order_id)
+        )
+
+    flash("Захиалгын төлөв шинэчлэгдлээ.")
+    return redirect(url_for("admin"))
