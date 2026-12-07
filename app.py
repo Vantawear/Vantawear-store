@@ -58,6 +58,31 @@ def db():
     )
 
 
+<label>Данс эзэмшигч</label>
+<input name="account_name" value="{{ account_name }}" required>
+
+<label>Дансны дугаар</label>
+<input name="account_number" value="{{ account_number }}" required>
+
+<label>Instagram username</label>
+<input name="instagram_username" value="{{ instagram_username }}">
+
+<button type="submit">SAVE SETTINGS</button>
+</form>
+</section>
+
+</main>
+
+<a href="https://www.instagram.com/vantawear.mn/"
+target="_blank"
+rel="noopener noreferrer"
+style="position:fixed;bottom:20px;right:20px;background:#111;color:white;padding:14px 20px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:9999;">
+INSTAGRAM ↗
+</a>
+
+</body>
+</html>
+
 def init_db():
     with db() as con:
         con.execute("""
