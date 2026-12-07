@@ -57,6 +57,9 @@ small{color:#777}
 <label>Размерууд</label>
 <input name="sizes" placeholder="L, XL" required>
 
+<label>Өнгө</label>
+<input name="color" placeholder="Black, White, Grey">
+
 <label>Тайлбар</label>
 <textarea name="description" placeholder="Барааны тайлбар"></textarea>
 
@@ -76,6 +79,7 @@ small{color:#777}
 <th>Нэр</th>
 <th>Үнэ</th>
 <th>Размер</th>
+<th>Өнгө</th>
 <th>Тайлбар</th>
 <th>Үйлдэл</th>
 </tr>
@@ -85,6 +89,7 @@ small{color:#777}
 <td>{{ p.name }}</td>
 <td>{{ "{:,.0f}".format(p.price) }}₮</td>
 <td>{{ p.sizes }}</td>
+<td>{{ p.color or '-' }}</td>
 <td>{{ p.description }}</td>
 <td>
 <details>
@@ -102,6 +107,9 @@ enctype="multipart/form-data">
 
 <label>Размерууд</label>
 <input name="sizes" value="{{ p.sizes }}" required>
+
+<label>Өнгө</label>
+<input name="color" value="{{ p.color or '' }}" placeholder="Black, White, Grey">
 
 <label>Тайлбар</label>
 <textarea name="description">{{ p.description }}</textarea>
@@ -124,7 +132,7 @@ onsubmit="return confirm('Энэ барааг устгахдаа итгэлтэ�
 
 {% else %}
 <tr>
-<td colspan="5">Бараа алга.</td>
+<td colspan="6">Бараа алга.</td>
 </tr>
 {% endfor %}
 
