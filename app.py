@@ -359,12 +359,12 @@ def add_product():
             return redirect(url_for("admin"))
 
         upload_result = cloudinary.uploader.upload(
-    f,
-    folder="vantawear/products",
-    resource_type="image"
-)
+            f,
+            folder="vantawear/products",
+            resource_type="image"
+        )
 
-image = upload_result["secure_url"]
+        image = upload_result["secure_url"]
 
     if name and price and price > 0 and sizes:
         with db() as con:
@@ -381,108 +381,3 @@ image = upload_result["secure_url"]
         flash("Барааны нэр, үнэ, размерыг зөв бөглөнө үү.")
 
     return redirect(url_for("admin"))
-
-
-@app.route("/admin/product/delete/<int:product_id>", methods=["POST"])
-@admin_required
-def delete_product(product_id):
-    with db() as con:
-        product = con.execute(
-            "SELECT * FROM products WHERE id=%s",
-            (product_id,)
-        ).fetchone()
-
-        if not product:
-            flash("Устгах бараа олдсонгүй.")
-            return redirect(url_for("admin"))
-
-        image = product["image"] or ""
-
-        con.execute(
-            "DELETE FROM products WHERE id=%s",
-            (product_id,)
-        )
-
-        still_used = False
-
-        if image:
-            still_used = con.execute(
-                "SELECT id FROM products WHERE image=%s LIMIT 1",
-                (image,)
-            ).fetchone() is not None
-
-    if image and not still_used:
-        safe_name = Path(image).name
-
-        if (
-            safe_name == image
-            and Path(image).suffix.lower().lstrip(".") in ALLOWED
-        ):
-            image_path = UPLOADS / safe_name
-
-            if image_path.is_file():
-                image_path.unlink()
-
-    flash("Бараа амжилттай устгагдлаа. Өмнөх захиалгууд хэвээр үлдсэн.")
-    return redirect(url_for("admin"))
-
-
-@app.route("/admin/status/<int:order_id>", methods=["POST"])
-@admin_required
-def update_status(order_id):
-    status = request.form.get("status", "")
-
-    if status in ORDER_STATUSES:
-        with db() as con:
-            con.execute(
-                "UPDATE orders SET status=%s WHERE id=%s",
-                (status, order_id)
-            )
-
-    return redirect(url_for("admin"))
-
-
-@app.route("/admin/settings", methods=["POST"])
-@admin_required
-def save_settings():
-    with db() as con:
-        for key in ["bank_name", "account_name", "account_number"]:
-            con.execute(
-                """
-                INSERT INTO settings(key,value)
-                VALUES(%s,%s)
-                ON CONFLICT(key)
-                DO UPDATE SET value=EXCLUDED.value
-                """,
-                (key, request.form.get(key, "").strip())
-            )
-
-        ig = re.sub(
-            r"[^A-Za-z0-9._]",
-            "",
-            request.form.get("instagram_username", "").strip().lstrip("@")
-        )
-
-        con.execute(
-            """
-            INSERT INTO settings(key,value)
-            VALUES(%s,%s)
-            ON CONFLICT(key)
-            DO UPDATE SET value=EXCLUDED.value
-            """,
-            ("instagram_username", ig)
-        )
-
-    flash("Данс болон Instagram мэдээлэл хадгалагдлаа.")
-    return redirect(url_for("admin"))
-
-
-init_db()
-
-
-if __name__ == "__main__":
-    app.run(
-        host="0.0.0.0",
-        port=int(os.environ.get("PORT", 5000)),
-        debug=False
-    )
