@@ -513,6 +513,66 @@ def delete_product(product_id):
 
 
 # =========================
+# EDIT / UPDATE PRODUCT
+# =========================
+
+@app.route(
+    "/admin/product/update/<int:product_id>",
+    methods=["POST"]
+)
+@admin_required
+def edit_product(product_id):
+
+    name = request.form.get("name", "").strip()
+    price = request.form.get("price", type=int)
+    sizes = request.form.get("sizes", "").strip()
+    desc = request.form.get("description", "").strip()
+
+    if not name or price is None or price <= 0 or not sizes:
+        flash("Барааны мэдээллийг зөв бөглөнө үү.")
+        return redirect(url_for("admin"))
+
+    with db() as con:
+        product = con.execute(
+            "SELECT image FROM products WHERE id = %s",
+            (product_id,)
+        ).fetchone()
+
+        if not product:
+            flash("Бараа олдсонгүй.")
+            return redirect(url_for("admin"))
+
+        image = product["image"]
+        f = request.files.get("image")
+
+        if f and f.filename:
+            ext = f.filename.rsplit(".", 1)[-1].lower()
+
+            if ext not in ALLOWED:
+                flash("Зургийн формат буруу байна.")
+                return redirect(url_for("admin"))
+
+            result = cloudinary.uploader.upload(
+                f,
+                folder="vantawear/products",
+                resource_type="image"
+            )
+            image = result["secure_url"]
+
+        con.execute(
+            """
+            UPDATE products
+            SET name=%s, price=%s, sizes=%s,
+                description=%s, image=%s
+            WHERE id=%s
+            """,
+            (name, price, sizes, desc, image, product_id)
+        )
+
+    flash("Бараа амжилттай шинэчлэгдлээ.")
+    return redirect(url_for("admin"))
+
+# =========================
 # UPDATE ORDER STATUS
 # =========================
 
