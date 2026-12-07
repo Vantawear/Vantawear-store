@@ -381,3 +381,14 @@ def add_product():
         flash("Барааны нэр, үнэ, размерыг зөв бөглөнө үү.")
 
     return redirect(url_for("admin"))
+@app.route("/admin/product/delete/<int:product_id>", methods=["POST"])
+@admin_required
+def delete_product(product_id):
+    with db() as con:
+        con.execute(
+            "DELETE FROM products WHERE id = %s",
+            (product_id,)
+        )
+
+    flash("Бараа устгагдлаа.")
+    return redirect(url_for("admin"))
