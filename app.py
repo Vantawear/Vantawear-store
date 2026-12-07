@@ -2,6 +2,8 @@ import os
 import secrets
 import json
 import re
+import cloudinary
+import cloudinary.uploader
 from pathlib import Path
 from functools import wraps
 
