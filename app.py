@@ -91,8 +91,15 @@ def init_db():
                 price INTEGER NOT NULL,
                 sizes TEXT NOT NULL,
                 image TEXT DEFAULT '',
-                description TEXT DEFAULT ''
+                description TEXT DEFAULT '',
+                color TEXT DEFAULT ''
             )
+        """)
+
+        # Өмнө нь үүссэн хүснэгтэд өнгөний багана нэмнэ
+        con.execute("""
+            ALTER TABLE products
+            ADD COLUMN IF NOT EXISTS color TEXT DEFAULT ''
         """)
 
         con.execute("""
@@ -124,14 +131,17 @@ def init_db():
 
             con.execute(
                 """
-                INSERT INTO products(name,price,sizes,description)
-                VALUES(%s,%s,%s,%s)
+                INSERT INTO products(
+                    name, price, sizes, description, color
+                )
+                VALUES(%s, %s, %s, %s, %s)
                 """,
                 (
                     "Vanguard Jacket",
                     70000,
                     "L, XL",
-                    "Vantawear streetwear"
+                    "Vantawear streetwear",
+                    ""
                 )
             )
 
@@ -449,6 +459,10 @@ def add_product():
         "description", ""
     ).strip()
 
+    color = request.form.get(
+        "color", ""
+    ).strip()
+
     image = ""
 
     f = request.files.get("image")
@@ -475,11 +489,11 @@ def add_product():
             con.execute(
                 """
                 INSERT INTO products(
-                    name,price,sizes,image,description
+                    name, price, sizes, image, description, color
                 )
-                VALUES(%s,%s,%s,%s,%s)
+                VALUES(%s, %s, %s, %s, %s, %s)
                 """,
-                (name, price, sizes, image, desc)
+                (name, price, sizes, image, desc, color)
             )
 
         flash("Бараа нэмэгдлээ.")
@@ -527,6 +541,7 @@ def edit_product(product_id):
     price = request.form.get("price", type=int)
     sizes = request.form.get("sizes", "").strip()
     desc = request.form.get("description", "").strip()
+    color = request.form.get("color", "").strip()
 
     if not name or price is None or price <= 0 or not sizes:
         flash("Барааны мэдээллийг зөв бөглөнө үү.")
@@ -562,15 +577,20 @@ def edit_product(product_id):
         con.execute(
             """
             UPDATE products
-            SET name=%s, price=%s, sizes=%s,
-                description=%s, image=%s
+            SET name=%s,
+                price=%s,
+                sizes=%s,
+                description=%s,
+                image=%s,
+                color=%s
             WHERE id=%s
             """,
-            (name, price, sizes, desc, image, product_id)
+            (name, price, sizes, desc, image, color, product_id)
         )
 
     flash("Бараа амжилттай шинэчлэгдлээ.")
     return redirect(url_for("admin"))
+
 
 # =========================
 # UPDATE ORDER STATUS
