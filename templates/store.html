@@ -133,7 +133,7 @@
     <div class="product">
 
       {% if p.image %}
-      <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
+      <img src="{{ p.image if p.image.startswith('http') else url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
       {% else %}
       <div style="height:260px;background:#e5e5e5;display:grid;place-items:center;color:#888">
         VANTAWEAR®
