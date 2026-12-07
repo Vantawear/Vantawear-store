@@ -358,9 +358,13 @@ def add_product():
             flash("Зөвхөн JPG, PNG, WEBP зураг оруулна уу.")
             return redirect(url_for("admin"))
 
-        filename = secure_filename(secrets.token_hex(8) + "." + ext)
-        f.save(UPLOADS / filename)
-        image = filename
+        upload_result = cloudinary.uploader.upload(
+    f,
+    folder="vantawear/products",
+    resource_type="image"
+)
+
+image = upload_result["secure_url"]
 
     if name and price and price > 0 and sizes:
         with db() as con:
