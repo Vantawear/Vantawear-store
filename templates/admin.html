@@ -87,14 +87,37 @@ small{color:#777}
 <td>{{ p.sizes }}</td>
 <td>{{ p.description }}</td>
 <td>
+<details>
+<summary style="cursor:pointer;font-weight:bold;">ЗАСАХ ✏️</summary>
+
+<form method="POST"
+action="{{ url_for('edit_product', product_id=p.id) }}"
+enctype="multipart/form-data">
+
+<label>Барааны нэр</label>
+<input name="name" value="{{ p.name }}" required>
+
+<label>Үнэ (₮)</label>
+<input name="price" type="number" min="1" value="{{ p.price }}" required>
+
+<label>Размерууд</label>
+<input name="sizes" value="{{ p.sizes }}" required>
+
+<label>Тайлбар</label>
+<textarea name="description">{{ p.description }}</textarea>
+
+<label>Шинэ зураг (сонгохгүй бол хуучин зураг хэвээр)</label>
+<input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
+
+<button type="submit">ХАДГАЛАХ</button>
+</form>
+</details>
+
 <form method="POST"
 action="{{ url_for('delete_product', product_id=p.id) }}"
 onsubmit="return confirm('Энэ барааг устгахдаа итгэлтэй байна уу?');">
 
-<button type="submit" class="delete-btn">
-УСТГАХ 🗑
-</button>
-
+<button type="submit" class="delete-btn">УСТГАХ 🗑</button>
 </form>
 </td>
 </tr>
